@@ -1,4 +1,330 @@
 <?php
+
+
+	require_once FOLDER_MODEL. "model.pedido.inc.php";
+
+	require_once FOLDER_MODEL. "model.producto.inc.php";
+
+	require_once FOLDER_MODEL. "model.invzmov.inc.php";
+
+	require_once FOLDER_MODEL. "model.invzmovrollo.inc.php";
+
+	require_once FOLDER_MODEL. "model.invzstocknorollo.inc.php";
+
+	require_once FOLDER_MODEL. "model.pedidodetalle.inc.php";
+
+	require_once FOLDER_MODEL. "model.remisionrollo.inc.php";
+
+	require_once FOLDER_MODEL. "model.viewproductos.inc.php";
+
+	require_once FOLDER_MODEL. "model.inventariosucursal.inc.php";
+	require_once FOLDER_MODEL. "model.registroproduccion.inc.php";
+	require_once FOLDER_MODEL. "model.registroproducciondetalle.inc.php";
+	require_once FOLDER_MODEL. "model.pesomt.inc.php";
+	require_once FOLDER_INCLUDE. "lib/surtido_rp_duplicado.inc.php";
+
+$idPedido = 204;
+
+
+		global $objSession;
+
+		
+
+		$idSucursal = $objSession->getIdSucursal();
+
+		
+
+        $idProductoMoldura = 9;
+
+        $idProductoMaquilaMoldura = 10;
+
+		$pedido = new ModeloPedido();
+
+
+
+		$pedido->getPedidoParaSurtir($idPedido, $idSucursal	);
+
+
+
+		if ($pedido->getPedidoDato("idPedido") <= 0)
+
+		{
+
+			echo "No se ha encontrado un Pedido con el folio indicado. Verifique que el Pedido ya ha sido asignado.";
+
+			echo "app.seleccionarPedido = true;";
+
+			return;
+
+		}
+
+
+
+		$estado = $pedido->getPedidoDato("estado");
+
+
+
+
+
+		if ($estado != "PRODUCCION" && $estado != "TERMINADO")
+
+		{
+
+			echo "app.pedidoEstado = '".$estado."'; app.pedidoNoProduccion = true;";
+
+			return;
+
+		}
+
+
+
+		if ($estado == "TERMINADO")
+
+		{
+
+			echo "app.pedidoTerminado = true;";
+
+
+
+		}
+
+
+
+		echo "app.pedidoRecogeEntrega = '".$pedido->getPedidoDato("recogeentrega")."';";
+
+
+
+
+
+		$pedidoDetalle = "";
+
+
+
+		foreach ($pedido->__rsPedidoWDetalle as $row)
+
+		{
+
+			$desc = "" ;// $row["detPartida"]." ";
+
+			//$this->putText(29,"1234567891 1234567892 1234567893 1234567894 1234567895 1234567896 1234567897 1234");
+
+			$desc .= $row["proCodigo"] . " " .
+
+					$row["proTipoProducto"] . " " .
+
+					$row["proAplicacion"] . " " .
+
+					$row["proMaterial"] ;
+
+
+
+					if ($row["proShortUnidad"] != 'PZA' && $row["proShortUnidad"] != 'KG' )
+
+					{
+
+						if ($row["proShortUnidad"] == 'ML')
+
+						{
+
+							$desc .= " de ".$row["detCantidad"] . " " . $row["proShortUnidad"];
+
+						}
+
+						else
+
+						{
+
+							$desc .= " de ".$row["detCantidad"] . " " .  $row["proShortUnidad"] . " (" . $row["detCantidadReal"] . " ML)";
+
+						}
+
+
+
+
+
+					}
+
+					else
+
+					{
+
+						if ($row["proShortUnidad"] == 'KG' )
+
+						{
+
+							$desc = "[KG] " . $desc;
+
+						}
+
+						else
+
+						{
+
+							if ($row["proLongitud"] != "" )
+
+							{
+
+								$desc .=" de ".$row["proLongitud"] ." METRO LINEAL";
+
+							}
+
+						}
+
+					}
+
+
+
+					if ($row["detDesarrollo"] != "0" && $row["detDobleces"] != "0")
+
+					{
+
+						$desc .= " {Des: " .$row["detDesarrollo"]. " - Dbl: ".$row["detDobleces"]."}";
+
+					}
+
+
+
+
+
+
+
+					//   			        $item["proMaterial"] . "   de ".$item["detCantidad"] . " (" . $item["detCantidadReal"] . " ". $item["proUnidad"] . ")";
+
+
+
+					if ($row["detIdProducto"] == $idProductoMoldura)
+
+					{
+
+// 					    $desc = $row["detPartida"]." MOLDURA ". $row["rolloMolduraDesc"];
+
+					    $desc = " MOLDURA ". $row["rolloMolduraDesc"];
+
+					    if ($row["detDesarrollo"] != "0" && $row["detDobleces"] != "0")
+
+					    {
+
+					        $desc .= " {Des: " .$row["detDesarrollo"]. " - Dbl: ".$row["detDobleces"]."}";
+
+					    }
+
+					}
+
+					else
+
+					{
+
+					    if ($row["detIdProducto"] == $idProductoMaquilaMoldura)
+
+					    {
+
+// 					        $desc = $row["detPartida"]." MAQUILA DE MOLDURA ". $row["rolloMolduraDesc"];
+
+					        $desc = " MAQUILA DE MOLDURA ". $row["rolloMolduraDesc"];
+
+					        if ($row["detDesarrollo"] != "0" && $row["detDobleces"] != "0")
+
+					        {
+
+					            $desc .= " {Des: " .$row["detDesarrollo"]. " - Dbl: ".$row["detDobleces"]."}";
+
+					        }
+
+					    }
+
+					    else
+
+					    {
+
+// 					        $desc = $row["detPartida"]." ". $row["proDescAuto"];
+
+					        $desc =  $row["proDescAuto"];
+
+					    }
+
+					    
+
+					}
+
+					
+
+					
+
+					
+
+					$desc = mb_strtoupper($desc);
+
+					$desc = str_replace("--NO APLICA--", "", $desc);
+
+// 					$desc = utf8_decode($desc);
+
+
+
+// 			$pedidoDetalle .= "this.pedidoDetalle.push({
+
+// 								idPedidoDetalle: ".mb_convert_encoding($row["idPedidoDetalle"] ?? "", 'ISO-8859-1', 'UTF-8').",
+
+// 								codigo: \"".mb_convert_encoding($row["proCodigo"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+// 								fullName: \"".$desc."\",
+
+// 								partida: ".mb_convert_encoding($row["detPartida"] ?? "", 'ISO-8859-1', 'UTF-8').",
+
+// 								listoDespachar: \"".mb_convert_encoding($row["listo_para_producir"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+// 								despachado: \"".mb_convert_encoding($row["despachado"] ?? "", 'ISO-8859-1', 'UTF-8')."\"
+
+// 							});";
+
+
+
+					$pedidoDetalle .= "app.pedidoDetalle.push({
+
+								idPedidoDetalle: ".mb_convert_encoding($row["idPedidoDetalle"] ?? "", 'ISO-8859-1', 'UTF-8').",
+
+                                idProducto: ".$row["detIdProducto"].",
+
+                                idrollo: ".$row["proIdRollo"].",
+
+								codigo: \"".mb_convert_encoding($row["proCodigo"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								shortTipoProducto: \"".mb_convert_encoding($row["proShortTipoProducto"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								fullName: \"".$desc."\",
+
+								unidad: \"".mb_convert_encoding($row["proUnidad"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								shortUnidad: \"".mb_convert_encoding($row["proShortUnidad"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								partida: ".mb_convert_encoding($row["detPartida"] ?? "", 'ISO-8859-1', 'UTF-8').",
+
+                                ml: ".mb_convert_encoding($row["detCantidadReal"] ?? "", 'ISO-8859-1', 'UTF-8').",    
+
+								listoDespachar: \"".mb_convert_encoding($row["listo_para_producir"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								despachado: \"".mb_convert_encoding($row["despachado"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
+
+								despachando: false,
+
+                                idSucursal: ".$row["idSucursal"].",
+
+                                isParcial: '".$row["detIsParcial"]."', 
+
+                                sucursalNombre: '".$row["sucursalNombre"]."',
+
+                                colocaCantidad: ".$row["colocaCantidad"]."
+
+							});";
+
+
+
+		}
+
+
+
+		echo " app.pedidoProduccion = true; app.pedidoDetalle.splice(0, app.pedidoDetalle.length); " . $pedidoDetalle;
+
+return;
 /**
  * Página de prueba para diagnosticar cargarProductoIndividual
  * Uso: /lamimaya/html/test?codigo=LRN-100+RPP264NGALVAG33

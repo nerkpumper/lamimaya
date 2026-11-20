@@ -6,7 +6,7 @@ $password = 'mayaroot123';
 
 $hostname = 'db';
 
-$database = 'mayamaria';
+$database = 'mayamaria2';
 
 //-------------------------------
 // $username='mvtoolin';

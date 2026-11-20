@@ -88,6 +88,14 @@
 				    app.configComision3Rango3 = '". $config->getComision3R3() ."';
 				    app.configComision3Rango4 = '". $config->getComision3R4() ."';
 
+					app.configComision4Rango1 = '". $config->getComision4R1() ."';
+				    app.configComision4Rango2 = '". $config->getComision4R2() ."';
+				    app.configComision4Rango3 = '". $config->getComision4R3() ."';
+				    app.configComision4Rango4 = '". $config->getComision4R4() ."';
+
+					app.configCompartirComision = '". $config->getCompartirComision() ."';
+					app.configComisionParaNoPromotor = '". $config->getComisionParaNoPromotor() ."';
+
 				  ");
 
 
@@ -350,7 +358,8 @@
 
 	function guardarConfiguracionComisiones($config1Rango1, $config1Rango2, $config1Rango3, $config1Rango4,
 											$config2Rango1, $config2Rango2, $config2Rango3, $config2Rango4,
-											$config3Rango1, $config3Rango2, $config3Rango3, $config3Rango4)
+											$config3Rango1, $config3Rango2, $config3Rango3, $config3Rango4,
+											$config4Rango1 = 0, $config4Rango2 = 0, $config4Rango3 = 0, $config4Rango4 = 0)
 	{
 		$r = new xajaxResponse();
 
@@ -381,6 +390,11 @@
 		$config->setComision3R3($config3Rango3);
 		$config->setComision3R4($config3Rango4);
 
+		$config->setComision4R1($config4Rango1);
+		$config->setComision4R2($config4Rango2);
+		$config->setComision4R3($config4Rango3);
+		$config->setComision4R4($config4Rango4);
+
 		$config->setDateAndUser("modificacion");
 
 
@@ -408,6 +422,51 @@
 		return $r;
 	}
 	$xajax->registerFunction("guardarConfiguracionComisiones");
+
+	function guardarConfiguracionTipoComision($compartirComision, $comisionParaNoPromotor)
+	{
+		$r = new xajaxResponse();
+
+		$config = new ModeloConfiguracion();
+
+		$config->setIdConfiguracion(1);
+
+		if ($config->getIdConfiguracion() <= 0)
+		{
+			$r->saError("No se han podido actualizar los datos de configuración de tipo de comisión.");
+			return $r;
+		}
+
+		$compartirComision = ($compartirComision == "SI") ? "SI" : "NO";
+		$comisionParaNoPromotor = is_numeric($comisionParaNoPromotor) ? $comisionParaNoPromotor : 0;
+
+		$config->setCompartirComision($compartirComision);
+		$config->setComisionParaNoPromotor($comisionParaNoPromotor);
+
+		$config->setDateAndUser("modificacion");
+
+		$config->Guardar();
+
+		if ($config->getError())
+		{
+			$r->saError($config->getStrError());
+		}
+		else
+		{
+			$r->script("
+
+					app.editTipoComision = false;
+					swal(\"Tipo de Comisión\",
+					     \"Los cambios han sido realizados correctamente.\",
+					     \"success\");
+
+
+					");
+		}
+
+		return $r;
+	}
+	$xajax->registerFunction("guardarConfiguracionTipoComision");
 
 	$xajax->processRequest();
 

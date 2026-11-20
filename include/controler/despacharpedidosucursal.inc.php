@@ -316,17 +316,17 @@
 
 // 			$pedidoDetalle .= "this.pedidoDetalle.push({
 
-// 								idPedidoDetalle: ".utf8_decode($row["idPedidoDetalle"]).",
+// 								idPedidoDetalle: ".mb_convert_encoding($row["idPedidoDetalle"] ?? "", 'ISO-8859-1', 'UTF-8').",
 
-// 								codigo: \"".utf8_decode($row["proCodigo"])."\",
+// 								codigo: \"".mb_convert_encoding($row["proCodigo"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
 // 								fullName: \"".$desc."\",
 
-// 								partida: ".utf8_decode($row["detPartida"]).",
+// 								partida: ".mb_convert_encoding($row["detPartida"] ?? "", 'ISO-8859-1', 'UTF-8').",
 
-// 								listoDespachar: \"".utf8_decode($row["listo_para_producir"])."\",
+// 								listoDespachar: \"".mb_convert_encoding($row["listo_para_producir"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
-// 								despachado: \"".utf8_decode($row["despachado"])."\"
+// 								despachado: \"".mb_convert_encoding($row["despachado"] ?? "", 'ISO-8859-1', 'UTF-8')."\"
 
 // 							});";
 
@@ -334,29 +334,29 @@
 
 					$pedidoDetalle .= "app.pedidoDetalle.push({
 
-								idPedidoDetalle: ".utf8_decode($row["idPedidoDetalle"]).",
+								idPedidoDetalle: ".mb_convert_encoding($row["idPedidoDetalle"] ?? "", 'ISO-8859-1', 'UTF-8').",
 
                                 idProducto: ".$row["detIdProducto"].",
 
-                                idrollo: ".$row["proIdRollo"].",
+                                idrollo: ".((int)($row["proIdRollo"] ?? 0)).",
 
-								codigo: \"".utf8_decode($row["proCodigo"])."\",
+								codigo: \"".mb_convert_encoding($row["proCodigo"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
-								shortTipoProducto: \"".utf8_decode($row["proShortTipoProducto"])."\",
+								shortTipoProducto: \"".mb_convert_encoding($row["proShortTipoProducto"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
 								fullName: \"".$desc."\",
 
-								unidad: \"".utf8_decode($row["proUnidad"])."\",
+								unidad: \"".mb_convert_encoding($row["proUnidad"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
-								shortUnidad: \"".utf8_decode($row["proShortUnidad"])."\",
+								shortUnidad: \"".mb_convert_encoding($row["proShortUnidad"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
-								partida: ".utf8_decode($row["detPartida"]).",
+								partida: ".mb_convert_encoding($row["detPartida"] ?? "", 'ISO-8859-1', 'UTF-8').",
 
-                                ml: ".utf8_decode($row["detCantidadReal"]).",    
+                                ml: ".mb_convert_encoding($row["detCantidadReal"] ?? "", 'ISO-8859-1', 'UTF-8').",    
 
-								listoDespachar: \"".utf8_decode($row["listo_para_producir"])."\",
+								listoDespachar: \"".mb_convert_encoding($row["listo_para_producir"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
-								despachado: \"".utf8_decode($row["despachado"])."\",
+								despachado: \"".mb_convert_encoding($row["despachado"] ?? "", 'ISO-8859-1', 'UTF-8')."\",
 
 								despachando: false,
 
@@ -1753,6 +1753,8 @@
 
 		    $inv->setCantidad($cantidad * $detCantidadReal);
 
+		    $inv->setPiezas($cantidad);
+
 // 		    $inv->setCantidad($cantidad);
 
 		}
@@ -1903,7 +1905,7 @@
 
 	    $r = new xajaxResponse();
 
-	    $idProductoMoldura = 386;
+	    $idProductoMoldura = 9;
 
 	    
 
@@ -2097,7 +2099,7 @@
 
 	    $r = new xajaxResponse();
 
-	    $idProductoMoldura = 386;
+	    $idProductoMoldura = 9;
 
 	    
 
@@ -2157,7 +2159,7 @@
 
 	    $inv->setCantidad($cantidad);
 
-	    $inv->setObservaciones(utf8_encode("Lï¿½minas tomadas para desarrollar ".$noMolduras." Molduras"));
+	    $inv->setObservaciones("Láminas tomadas para desarrollar ".$noMolduras." Molduras");
 
 	    $inv->setIdPedidoDetalle($idPedidoDetalle);
 
@@ -2195,7 +2197,7 @@
 
 	        $invMol->setCantidad($noMolduras);
 
-	        $invMol->setObservaciones(utf8_encode("Surtido de Pedido Molduras (de LÃ¡mina)"));
+	        $invMol->setObservaciones("Surtido de Pedido Molduras (de Lámina)");
 
 	        $invMol->setIdPedidoDetalle($idPedidoDetalle);
 
@@ -2606,7 +2608,7 @@
 				"SELECT IFNULL(SUM(cantidad),0) AS ya
 				FROM invzmov
 				WHERE idPedidoDetalle = ".(int) $idPedidoDetalle."
-				  AND idProducto = 386
+				  AND idProducto = 9
 				  AND documento = 'PEDIDO'
 				  AND movimiento = 'SALIDA'"
 			);
@@ -2723,7 +2725,7 @@
 						$invMol->setMovimientoSALIDA();
 						$invMol->setSalidaDespachoSI();
 						$invMol->setCantidad($noMolduras);
-						$invMol->setObservaciones(utf8_encode("Surtido de Pedido Molduras (de LÃ¡mina)"));
+						$invMol->setObservaciones("Surtido de Pedido Molduras (de Lámina)");
 						$invMol->setIdPedidoDetalle($idPedidoDetalle);
 						$invMol->setDateAndUser("movimiento");
 						$invMol->setIdRemisionRollo(0);

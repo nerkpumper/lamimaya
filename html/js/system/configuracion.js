@@ -152,6 +152,7 @@ var app = new Vue(
 				configComisionAlta: '',
 				configComisionMedia: '',
 				configComisionBaja: '',
+				configComisionMostrador: '',
 
 
 				configComision1Rango1: 0,
@@ -169,6 +170,11 @@ var app = new Vue(
 				configComision3Rango3: 0,
 				configComision3Rango4: 0,
 
+				configComision4Rango1: 0,
+				configComision4Rango2: 0,
+				configComision4Rango3: 0,
+				configComision4Rango4: 0,
+
 				editConfigComision1Rango1: 0,
 				editConfigComision1Rango2: 0,
 				editConfigComision1Rango3: 0,
@@ -183,6 +189,19 @@ var app = new Vue(
 				editConfigComision3Rango2: 0,
 				editConfigComision3Rango3: 0,
 				editConfigComision3Rango4: 0,
+
+				editConfigComision4Rango1: 0,
+				editConfigComision4Rango2: 0,
+				editConfigComision4Rango3: 0,
+				editConfigComision4Rango4: 0,
+
+				//Tipo de Comisión
+				editTipoComision: false,
+				errTipoComision: '',
+				configCompartirComision: 'NO',
+				configComisionParaNoPromotor: 0,
+				editConfigCompartirComision: 'NO',
+				editConfigComisionParaNoPromotor: 0,
 
 
 
@@ -211,6 +230,11 @@ var app = new Vue(
 					this.editConfigComision3Rango3 = this.configComision3Rango3;
 					this.editConfigComision3Rango4 = this.configComision3Rango4;
 
+					this.editConfigComision4Rango1 = this.configComision4Rango1;
+					this.editConfigComision4Rango2 = this.configComision4Rango2;
+					this.editConfigComision4Rango3 = this.configComision4Rango3;
+					this.editConfigComision4Rango4 = this.configComision4Rango4;
+
 					this.editComisiones = true;
 				},
 				desactivarComisiones: function(){
@@ -233,7 +257,11 @@ var app = new Vue(
 						this.editConfigComision3Rango1 == "" ||
 						this.editConfigComision3Rango2 == "" ||
 						this.editConfigComision3Rango3 == "" ||
-						this.editConfigComision3Rango4 == "" )
+						this.editConfigComision3Rango4 == "" ||
+						this.editConfigComision4Rango1 == "" ||
+						this.editConfigComision4Rango2 == "" ||
+						this.editConfigComision4Rango3 == "" ||
+						this.editConfigComision4Rango4 == "" )
 					{
 						seguir = false;
 					}
@@ -256,6 +284,11 @@ var app = new Vue(
 						this.configComision3Rango3 = this.editConfigComision3Rango3;
 						this.configComision3Rango4 = this.editConfigComision3Rango4;
 
+						this.configComision4Rango1 = this.editConfigComision4Rango1;
+						this.configComision4Rango2 = this.editConfigComision4Rango2;
+						this.configComision4Rango3 = this.editConfigComision4Rango3;
+						this.configComision4Rango4 = this.editConfigComision4Rango4;
+
 
 						xajax_guardarConfiguracionComisiones(this.editConfigComision1Rango1,
 															 this.editConfigComision1Rango2,
@@ -268,7 +301,11 @@ var app = new Vue(
 															 this.editConfigComision3Rango1,
 															 this.editConfigComision3Rango2,
 															 this.editConfigComision3Rango3,
-															 this.editConfigComision3Rango4);
+															 this.editConfigComision3Rango4,
+															 this.editConfigComision4Rango1,
+															 this.editConfigComision4Rango2,
+															 this.editConfigComision4Rango3,
+															 this.editConfigComision4Rango4);
 					}
 					else
 					{
@@ -581,6 +618,34 @@ var app = new Vue(
 
 				},
 				//Fin Rango Multipanel
+				//Tipo de Comisión
+				activarTipoComision: function(){
+					this.editConfigCompartirComision = this.configCompartirComision;
+					this.editConfigComisionParaNoPromotor = this.configComisionParaNoPromotor;
+					this.editTipoComision = true;
+				},
+				desactivarTipoComision: function(){
+					this.errTipoComision = '';
+					this.editTipoComision = false;
+				},
+				guardarTipoComision: function(){
+					var seguir = true;
+					this.errTipoComision = '';
+
+					if (this.editConfigComisionParaNoPromotor == "" || isNaN(parseFloat(this.editConfigComisionParaNoPromotor)) || parseFloat(this.editConfigComisionParaNoPromotor) < 0)
+					{
+						this.errTipoComision = "La comisi&oacute;n para no promotor debe ser un valor mayor o igual a 0.";
+						seguir = false;
+					}
+
+					if (seguir)
+					{
+						this.configCompartirComision = this.editConfigCompartirComision;
+						this.configComisionParaNoPromotor = this.editConfigComisionParaNoPromotor;
+						xajax_guardarConfiguracionTipoComision(this.editConfigCompartirComision, this.editConfigComisionParaNoPromotor);
+					}
+				},
+				//Fin Tipo de Comisión
 
 				limpiaErrores : function() {
 					this.errEditConfigRangoM21Inicio = '';

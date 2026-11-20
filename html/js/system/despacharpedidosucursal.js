@@ -6,6 +6,7 @@ var app = new Vue({
 	data: {
 		idPedido: '',
 		despachandoAlgo: false,
+		debugSurtir: false,
 
 		//Registros de Produccion
 		rpIdRegistroProduccion: 0,
@@ -198,7 +199,8 @@ var app = new Vue({
 		totalPorDespachar: function(){
 //			var porDespachar = this.totalExplotar - this.explotadoReal ;
 			var porDespachar = parseFloat(this.colocaCantidad) - parseFloat(this.colocaCantidadSurtida);
-			
+			//var porDespachar = parseFloat(this.colocaCantidad);
+
 //			console.log("Por Despachar: " + porDespachar);
 			porDespachar = Math.round(porDespachar * 100) / 100;
 //			console.log("Por Despachar(2): " + porDespachar);

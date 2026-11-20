@@ -165,7 +165,8 @@
 	$lstComisiones = array (
 			array("value" => "BAJO", "theoption" => "BAJO" ),
 			array("value" => "MEDIO", "theoption" => "MEDIO" ),
-			array("value" => "ALTO", "theoption" => "ALTO" )
+			array("value" => "ALTO", "theoption" => "ALTO" ),
+			array("value" => "MOSTRADOR", "theoption" => "MOSTRADOR" )
 	);
 
 	$lstEstatus = array (

@@ -45,11 +45,17 @@
 		var $comision3R2='0';
 		var $comision3R3='0';
 		var $comision3R4='0';
+		var $comision4R1='0';
+		var $comision4R2='0';
+		var $comision4R3='0';
+		var $comision4R4='0';
 		var $lastCheckUpdatePrecios='CURRENT_TIMESTAMP';
 		var $lastIdPedidoChecked=0;
 		var $rolloprodlastupdate='CURRENT_TIMESTAMP';
 		var $fecha_modificacion='0000-00-00 00:00:00';
 		var $id_usuario_modificacion=0;
+		var $compartirComision='NO';
+		var $comisionParaNoPromotor='0.00';
 
 		var $__s=array("idConfiguracion",
                        "rangoMetros1Inicio",
@@ -88,11 +94,17 @@
                        "comision3R2",
                        "comision3R3",
                        "comision3R4",
+                       "comision4R1",
+                       "comision4R2",
+                       "comision4R3",
+                       "comision4R4",
                        "lastCheckUpdatePrecios",
                        "lastIdPedidoChecked",
                        "rolloprodlastupdate",
                        "fecha_modificacion",
-                       "id_usuario_modificacion");
+                       "id_usuario_modificacion",
+                       "compartirComision",
+                       "comisionParaNoPromotor");
 				
 		var $__ss=array();
 
@@ -271,6 +283,30 @@
 		public function setComision3R4($comision3R4)
 		{
 			$this->comision3R4=$comision3R4;
+		}
+		public function setComision4R1($comision4R1)
+		{
+			$this->comision4R1=$comision4R1;
+		}
+		public function setComision4R2($comision4R2)
+		{
+			$this->comision4R2=$comision4R2;
+		}
+		public function setComision4R3($comision4R3)
+		{
+			$this->comision4R3=$comision4R3;
+		}
+		public function setComision4R4($comision4R4)
+		{
+			$this->comision4R4=$comision4R4;
+		}
+		public function setCompartirComision($compartirComision)
+		{
+			$this->compartirComision=$compartirComision;
+		}
+		public function setComisionParaNoPromotor($comisionParaNoPromotor)
+		{
+			$this->comisionParaNoPromotor=$comisionParaNoPromotor;
 		}
 		public function setLastCheckUpdatePrecios($lastCheckUpdatePrecios)
 		{
@@ -454,6 +490,30 @@
 		{
 			return $this->comision3R4;
 		}
+		public function getComision4R1()
+		{
+			return $this->comision4R1;
+		}
+		public function getComision4R2()
+		{
+			return $this->comision4R2;
+		}
+		public function getComision4R3()
+		{
+			return $this->comision4R3;
+		}
+		public function getComision4R4()
+		{
+			return $this->comision4R4;
+		}
+		public function getCompartirComision()
+		{
+			return $this->compartirComision;
+		}
+		public function getComisionParaNoPromotor()
+		{
+			return $this->comisionParaNoPromotor;
+		}
 		public function getLastCheckUpdatePrecios()
 		{
 			return $this->lastCheckUpdatePrecios;
@@ -525,11 +585,17 @@
 			$this->comision3R2='0';
 			$this->comision3R3='0';
 			$this->comision3R4='0';
+			$this->comision4R1='0';
+			$this->comision4R2='0';
+			$this->comision4R3='0';
+			$this->comision4R4='0';
 			$this->lastCheckUpdatePrecios='CURRENT_TIMESTAMP';
 			$this->lastIdPedidoChecked=0;
 			$this->rolloprodlastupdate='CURRENT_TIMESTAMP';
 			$this->fecha_modificacion='0000-00-00 00:00:00';
 			$this->id_usuario_modificacion=0;
+			$this->compartirComision='NO';
+			$this->comisionParaNoPromotor='0.00';
 		}
 
 		
@@ -575,11 +641,17 @@
 				                                              comision3R2,
 				                                              comision3R3,
 				                                              comision3R4,
+				                                              comision4R1,
+				                                              comision4R2,
+				                                              comision4R3,
+				                                              comision4R4,
 				                                              lastCheckUpdatePrecios,
 				                                              lastIdPedidoChecked,
 				                                              rolloprodlastupdate,
 				                                              fecha_modificacion,
-				                                              id_usuario_modificacion)
+				                                              id_usuario_modificacion,
+				                                              compartirComision,
+				                                              comisionParaNoPromotor)
 						VALUES('" . mysqli_real_escape_string($this->dbLink,$this->rangoMetros1Inicio) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->rangoMetros1Fin) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->rangoMetros2Inicio) . "',
@@ -616,11 +688,17 @@
 				               '" . mysqli_real_escape_string($this->dbLink,$this->comision3R2) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->comision3R3) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->comision3R4) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->comision4R1) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->comision4R2) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->comision4R3) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->comision4R4) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->lastCheckUpdatePrecios) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->lastIdPedidoChecked) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->rolloprodlastupdate) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->fecha_modificacion) . "',
-				               '" . mysqli_real_escape_string($this->dbLink,$this->id_usuario_modificacion) . "')";
+				               '" . mysqli_real_escape_string($this->dbLink,$this->id_usuario_modificacion) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->compartirComision) . "',
+				               '" . mysqli_real_escape_string($this->dbLink,$this->comisionParaNoPromotor) . "')";
 				$result=mysqli_query($this->dbLink,$SQL);
 				if(!$result)
 					return $this->setSystemError("Error en la insercion de registro.","[" . $SQL . "][" . mysqli_error($this->dbLink) . "][ModeloBaseConfiguracion::Insertar]");
@@ -676,11 +754,17 @@
 	                                              comision3R2='" . mysqli_real_escape_string($this->dbLink,$this->comision3R2) . "',
 	                                              comision3R3='" . mysqli_real_escape_string($this->dbLink,$this->comision3R3) . "',
 	                                              comision3R4='" . mysqli_real_escape_string($this->dbLink,$this->comision3R4) . "',
+	                                              comision4R1='" . mysqli_real_escape_string($this->dbLink,$this->comision4R1) . "',
+	                                              comision4R2='" . mysqli_real_escape_string($this->dbLink,$this->comision4R2) . "',
+	                                              comision4R3='" . mysqli_real_escape_string($this->dbLink,$this->comision4R3) . "',
+	                                              comision4R4='" . mysqli_real_escape_string($this->dbLink,$this->comision4R4) . "',
 	                                              lastCheckUpdatePrecios='" . mysqli_real_escape_string($this->dbLink,$this->lastCheckUpdatePrecios) . "',
 	                                              lastIdPedidoChecked='" . mysqli_real_escape_string($this->dbLink,$this->lastIdPedidoChecked) . "',
 	                                              rolloprodlastupdate='" . mysqli_real_escape_string($this->dbLink,$this->rolloprodlastupdate) . "',
 	                                              fecha_modificacion='" . mysqli_real_escape_string($this->dbLink,$this->fecha_modificacion) . "',
-	                                              id_usuario_modificacion='" . mysqli_real_escape_string($this->dbLink,$this->id_usuario_modificacion) . "'
+	                                              id_usuario_modificacion='" . mysqli_real_escape_string($this->dbLink,$this->id_usuario_modificacion) . "',
+	                                              compartirComision='" . mysqli_real_escape_string($this->dbLink,$this->compartirComision) . "',
+	                                              comisionParaNoPromotor='" . mysqli_real_escape_string($this->dbLink,$this->comisionParaNoPromotor) . "'
 					WHERE idConfiguracion=" . $this->idConfiguracion;
 				
 				$result=mysqli_query($this->dbLink,$SQL);
@@ -759,11 +843,17 @@
 						comision3R2,
 						comision3R3,
 						comision3R4,
+						comision4R1,
+						comision4R2,
+						comision4R3,
+						comision4R4,
 						lastCheckUpdatePrecios,
 						lastIdPedidoChecked,
 						rolloprodlastupdate,
 						fecha_modificacion,
-						id_usuario_modificacion
+						id_usuario_modificacion,
+						compartirComision,
+						comisionParaNoPromotor
 					FROM " . $this->__tableName . " 
 					WHERE idConfiguracion=" . mysqli_real_escape_string($this->dbLink,$this->idConfiguracion);
 					

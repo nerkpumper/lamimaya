@@ -1004,6 +1004,13 @@
 			$comisiones .= " app.comisionR3 = '" . $con->getComision2R3() . "'; ";
 			$comisiones .= " app.comisionR4 = '" . $con->getComision2R4() . "'; ";
 		}
+		else if($rangoComision == "MOSTRADOR")
+		{
+			$comisiones .= " app.comisionR1 = '" . $con->getComision4R1() . "'; ";
+			$comisiones .= " app.comisionR2 = '" . $con->getComision4R2() . "'; ";
+			$comisiones .= " app.comisionR3 = '" . $con->getComision4R3() . "'; ";
+			$comisiones .= " app.comisionR4 = '" . $con->getComision4R4() . "'; ";
+		}
 		else
 		{
 			$comisiones .= " app.comisionR1 = " . $con->getComision3R1() . "; ";

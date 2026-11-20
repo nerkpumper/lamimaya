@@ -24,6 +24,7 @@
 		var $idRemisionRollo=0;
 		var $idSucursal=0;
 		var $isML='NO';
+		var $piezas=NULL;
 
 		var $__s=array("idInvzmov",
                        "idProducto",
@@ -40,7 +41,8 @@
                        "idPedidoDetalle",
                        "idRemisionRollo",
                        "idSucursal",
-                       "isML");
+                       "isML",
+                       "piezas");
 				
 		var $__ss=array();
 
@@ -191,6 +193,10 @@
 		{
 			$this->isML='NO';
 		}
+		public function setPiezas($piezas)
+		{
+			$this->piezas=$piezas;
+		}
 
 		#------------------------------------------------------------------------------------------------------#
 		#-----------------------------------------------Unsetter-----------------------------------------------#
@@ -267,6 +273,10 @@
 		{
 			return $this->isML;
 		}
+		public function getPiezas()
+		{
+			return $this->piezas;
+		}
 
 		#------------------------------------------------------------------------------------------------------#
 		#------------------------------------------------Querys------------------------------------------------#
@@ -297,6 +307,7 @@
 			$this->idRemisionRollo=0;
 			$this->idSucursal=0;
 			$this->isML='NO';
+			$this->piezas=NULL;
 		}
 
 		
@@ -320,7 +331,8 @@
 				                                              idPedidoDetalle,
 				                                              idRemisionRollo,
 				                                              idSucursal,
-				                                              isML)
+				                                              isML,
+				                                              piezas)
 						VALUES('" . mysqli_real_escape_string($this->dbLink,$this->idProducto) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->documento) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->referencia) . "',
@@ -335,7 +347,8 @@
 				               '" . mysqli_real_escape_string($this->dbLink,$this->idPedidoDetalle) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->idRemisionRollo) . "',
 				               '" . mysqli_real_escape_string($this->dbLink,$this->idSucursal) . "',
-				               '" . mysqli_real_escape_string($this->dbLink,$this->isML) . "')";
+				               '" . mysqli_real_escape_string($this->dbLink,$this->isML) . "',
+				               " . ($this->piezas === NULL ? "NULL" : "'" . mysqli_real_escape_string($this->dbLink,$this->piezas) . "'") . ")";
 				$result=mysqli_query($this->dbLink,$SQL);
 				if(!$result)
 					return $this->setSystemError("Error en la insercion de registro.","[" . $SQL . "][" . mysqli_error($this->dbLink) . "][ModeloBaseInvzmov::Insertar]");
@@ -369,8 +382,9 @@
 	                                              idPedidoDetalle='" . mysqli_real_escape_string($this->dbLink,$this->idPedidoDetalle) . "',
 	                                              idRemisionRollo='" . mysqli_real_escape_string($this->dbLink,$this->idRemisionRollo) . "',
 	                                              idSucursal='" . mysqli_real_escape_string($this->dbLink,$this->idSucursal) . "',
-	                                              isML='" . mysqli_real_escape_string($this->dbLink,$this->isML) . "'
-					WHERE idInvzmov=" . $this->idInvzmov;
+	                                              isML='" . mysqli_real_escape_string($this->dbLink,$this->isML) . "',
+	                                              piezas=" . ($this->piezas === NULL ? "NULL" : "'" . mysqli_real_escape_string($this->dbLink,$this->piezas) . "'") . "
+				WHERE idInvzmov=" . $this->idInvzmov;
 				
 				$result=mysqli_query($this->dbLink,$SQL);
 				if(!$result)
@@ -426,7 +440,8 @@
 						idPedidoDetalle,
 						idRemisionRollo,
 						idSucursal,
-						isML
+						isML,
+						piezas
 					FROM " . $this->__tableName . " 
 					WHERE idInvzmov=" . mysqli_real_escape_string($this->dbLink,$this->idInvzmov);
 					

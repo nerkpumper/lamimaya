@@ -1137,7 +1137,8 @@ CREATE TABLE `invzmov` (
   `idPedidoDetalle` int(11) DEFAULT 0,
   `idRemisionRollo` int(11) DEFAULT 0,
   `idSucursal` int(11) DEFAULT 1,
-  `isML` enum('SI','NO') DEFAULT 'NO'
+  `isML` enum('SI','NO') DEFAULT 'NO',
+  `piezas` decimal(9,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -1149,6 +1150,7 @@ CREATE TRIGGER `invzmov_AFTER_INSERT` AFTER INSERT ON `invzmov` FOR EACH ROW BEG
 INSERT INTO invzstocknorollo (idRemisionRollo, idProducto, existencia) VALUES ();
 */
 	DECLARE vidInvzStockNoRollo INTEGER;
+    DECLARE vPiezasSurtido DECIMAL(9,2);
     SET vidInvzStockNoRollo = 0;
     /*SELECT IFNULL(idInvzStockNoRollo,0) INTO vidInvzStockNoRollo
      FROM invzstocknorollo
@@ -1156,9 +1158,14 @@ INSERT INTO invzstocknorollo (idRemisionRollo, idProducto, existencia) VALUES ()
        AND idRemisionRollo = NEW.idRemisionRollo;*/
        SELECT IFNULL(idInvzStockNoRollo,0) INTO vidInvzStockNoRollo
      FROM invzstocknorollo
-	 WHERE idProducto = NEW.idProducto
-       AND idRemisionRollo = 0;
-    IF NEW.movimiento = 'ENTRADA' THEN
+ 	 WHERE idProducto = NEW.idProducto
+        AND idRemisionRollo = 0;
+     IF NEW.isML = 'SI' AND NEW.piezas IS NOT NULL THEN
+        SET vPiezasSurtido = NEW.piezas;
+     ELSE
+        SET vPiezasSurtido = NEW.cantidad;
+     END IF;
+     IF NEW.movimiento = 'ENTRADA' THEN
 		UPDATE producto 
            SET existencia = existencia + NEW.cantidad
 		 WHERE idProducto = NEW.idProducto;
@@ -1183,19 +1190,19 @@ INSERT INTO invzstocknorollo (idRemisionRollo, idProducto, existencia) VALUES ()
 					   id_usuario_despachado = NEW.id_usuario_movimiento,
                        idSucursalDespachado = NEW.idSucursal
 				 WHERE idPedidoDetalle = NEW.idPedidoDetalle AND idProducto = NEW.idProducto; 
-                 UPDATE pedidodetallecolocacion
-				   SET cantidadSurtida = cantidadSurtida + NEW.cantidad
+                  UPDATE pedidodetallecolocacion
+				   SET cantidadSurtida = cantidadSurtida + vPiezasSurtido
 				 WHERE idPedidoDetalle = NEW.idPedidoDetalle AND idSucursal = NEW.idSucursal; 
 			ELSE
 				UPDATE pedidodetalle
-				   SET explotadoReal = explotadoReal + (NEW.cantidad / cantidadReal),
-					   partidadespachada = partidadespachada + (NEW.cantidad / cantidadReal),
+				   SET explotadoReal = explotadoReal + NEW.cantidad,
+					   partidadespachada = partidadespachada + NEW.cantidad,
 					   fecha_despachado = NEW.fecha_movimiento, 
 					   id_usuario_despachado = NEW.id_usuario_movimiento,
                        idSucursalDespachado = NEW.idSucursal
 				 WHERE idPedidoDetalle = NEW.idPedidoDetalle AND idProducto = NEW.idProducto; 
-                 UPDATE pedidodetallecolocacion
-				   SET cantidadSurtida = cantidadSurtida + (NEW.cantidad)
+                  UPDATE pedidodetallecolocacion
+				   SET cantidadSurtida = cantidadSurtida + vPiezasSurtido
 				 WHERE idPedidoDetalle = NEW.idPedidoDetalle AND idSucursal = NEW.idSucursal; 
             END IF;
         END IF;

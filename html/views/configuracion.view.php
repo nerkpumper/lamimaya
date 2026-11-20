@@ -405,7 +405,95 @@ $_addScript="
 			<?php
 			Form::endCol();
 
-			//Fin Comision Media
+			//Fin Comision Baja
+
+
+			Form::line();
+
+			// Comision Mostrador
+			Form::col ();
+			Form::alignLabelCenter ();
+			Form::setCols ( "l12|m12|s12|x12", "l12|m12|s12|x12", "l12|m12|s12|x12" );
+			Form::label ( "configComisionMostrador", "COMISION MOSTRADOR", "text-primary" );
+
+			Form::alignLabelLeft ();
+			Form::alignTextRight ();
+
+			Form::endCol ();
+
+			Form::col ("l3|m3|s12|x12");
+			?>
+
+					<div v-if="!editComisiones">
+						<?php
+						Form::labelH("h2", "configComision4Rango1", "Rango 1");
+						?>
+					</div>
+					<div v-else>
+						<?php
+ 						Form::text("editConfigComision4Rango1", "Rango 1", "8", false, false, "oninput=\"this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');\"" );
+						?>
+					</div>
+
+
+					<?php
+			Form::endCol();
+
+			Form::col ( "l3|m3|s12|x12");
+			?>
+
+					<div v-if="!editComisiones">
+						<?php
+						Form::labelH("h2", "configComision4Rango2", "Rango 2");
+						?>
+					</div>
+					<div v-else>
+						<?php
+							Form::text("editConfigComision4Rango2", "Rango 2", "8", false, false, "oninput=\"this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');\"" );
+						?>
+					</div>
+
+
+			<?php
+			Form::endCol();
+
+			Form::col ( "l3|m3|s12|x12");
+			?>
+
+					<div v-if="!editComisiones">
+						<?php
+						Form::labelH("h2", "configComision4Rango3", "Rango 3");
+						?>
+					</div>
+					<div v-else>
+						<?php
+							Form::text("editConfigComision4Rango3", "Rango 3", "8", false, false, "oninput=\"this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');\"" );
+						?>
+					</div>
+
+
+			<?php
+			Form::endCol();
+
+			Form::col ( "l3|m3|s12|x12");
+			?>
+
+					<div v-if="!editComisiones">
+						<?php
+						Form::labelH("h2", "configComision4Rango4", "Rango 4");
+						?>
+					</div>
+					<div v-else>
+						<?php
+							Form::text("editConfigComision4Rango4", "Rango 4", "8", false, false, "oninput=\"this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');\"" );
+						?>
+					</div>
+
+
+			<?php
+			Form::endCol();
+
+			//Fin Comision Mostrador
 
 			Form::endRow();
 
@@ -431,6 +519,64 @@ $_addScript="
 			<div class="clearfix"></div>
 		</div>
 	</div>
+
+<!-- 	Fin Descuento con el cual jugar -->
+
+
+	<!-- Tipo de Comisión -->
+	<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+		<div class="ibox-title">
+			<h5>
+				<i class="fa fa-share-alt"></i> Tipo de Comisi&oacute;n
+			</h5>
+		</div>
+		<div class="ibox-content">
+			<div class="row">
+				<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+					<div class="alert alert-info">
+						Al compartir comisi&oacute;n, cada usuario involucrado en la venta recibe su comisi&oacute;n. Hay una parte para el promotor del cliente y otra para el usuario que realiz&oacute; la venta. Si el vendedor no es el promotor del cliente, el vendedor recibe el porcentaje configurado como &quot;Comisi&oacute;n para no promotor&quot; y el promotor recibe su comisi&oacute;n correspondiente menos ese valor.
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+					<label>Compartir Comisi&oacute;n</label>
+					<h2 v-if="!editTipoComision">{{ configCompartirComision == 'SI' ? 'SI' : 'NO' }}</h2>
+					<div v-else>
+						<select v-model="editConfigCompartirComision" class="form-control">
+							<option value="SI">SI</option>
+							<option value="NO">NO</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+					<label>Comisi&oacute;n para no promotor (%)</label>
+					<h2 v-if="!editTipoComision">{{ configComisionParaNoPromotor }}</h2>
+					<div v-else>
+						<input v-model="editConfigComisionParaNoPromotor" type="text" placeholder="0.00" class="form-control text-right" maxlength="8" oninput="this.value = this.value.replace(/[^0-9.\t]/g, '').replace(/(\..*)\./g, '$1');">
+					</div>
+				</div>
+			</div>
+			<div v-show="errTipoComision" class="row m-t-md">
+				<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+					<div v-html="errTipoComision" class="alert alert-danger"></div>
+				</div>
+			</div>
+		</div>
+		<div class="ibox-footer">
+			<span v-if="editTipoComision" class="pull-right">
+				<button @click.prevent="guardarTipoComision" class="btn btn-success"> Guardar</button>
+			</span>
+			<button v-if="editTipoComision" @click.prevent="desactivarTipoComision" class="btn btn-warning">Cancelar</button>
+			<button v-if="!editTipoComision" @click.prevent="activarTipoComision" class="btn btn-primary">Activar Edici&oacute;n</button>
+			<div class="clearfix"></div>
+		</div>
+	</div>
+	<!-- Fin Tipo de Comisión -->
+
+</div>
+
+<div class="row">
 
 <!-- 	Fin Descuento con el cual jugar -->
 
