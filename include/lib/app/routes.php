@@ -649,6 +649,34 @@ Routes::addRoute("connorollo", "", true,
     Permisos::$rol_CXCVENTAS |
 		Permisos::$rol_PRODUCCION);
 
+Routes::addRoute("calculadoracubierta", "", true,
+		Permisos::$rol_ADMINISTRADOR |
+		Permisos::$rol_PROMOTORPLUSPRODUCCION |
+		Permisos::$rol_PROMOTOR |
+		Permisos::$rol_VENTAS |
+		Permisos::$rol_CXCVENTAS |
+		Permisos::$rol_PRODUCCION);
+
+Routes::addRoute("calculadoracubierta1", "", true, Permisos::$rol_ALL);
+
+Routes::addRoute("calculadoracubierta1pdf", "masterTemplateVoid", true, Permisos::$rol_ALL);
+
+Routes::addRoute("glosariocubiertas", "", true,
+		Permisos::$rol_ADMINISTRADOR |
+		Permisos::$rol_PROMOTORPLUSPRODUCCION |
+		Permisos::$rol_PROMOTOR |
+		Permisos::$rol_VENTAS |
+		Permisos::$rol_CXCVENTAS |
+		Permisos::$rol_PRODUCCION);
+
+Routes::addRoute("calculadoracubierta3", "", true,
+		Permisos::$rol_ADMINISTRADOR |
+		Permisos::$rol_PROMOTORPLUSPRODUCCION |
+		Permisos::$rol_PROMOTOR |
+		Permisos::$rol_VENTAS |
+    Permisos::$rol_CXCVENTAS |
+		Permisos::$rol_PRODUCCION);
+
 
 /*
  |--------------------------------------------------------------------------

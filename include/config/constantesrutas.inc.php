@@ -547,6 +547,25 @@ define("LUGAR_CONSULTAS_NOROLLO",      "8100" . (Permisos::$rol_ADMINISTRADOR |
 
 
 
+define("LUGAR_CALCULADORACUBIERTA",    "E000" . (Permisos::$rol_ALL));
+
+define("LUGAR_CALCULADORACUBIERTA_V1", "E100" . (Permisos::$rol_ALL));
+
+define("LUGAR_CALCULADORACUBIERTA_V2", "E200" . (Permisos::$rol_ADMINISTRADOR |
+												Permisos::$rol_PROMOTORPLUSPRODUCCION |
+												Permisos::$rol_PROMOTOR |
+												Permisos::$rol_VENTAS |
+    											Permisos::$rol_CXCVENTAS |
+		                                        Permisos::$rol_PRODUCCION));
+
+define("LUGAR_CALCULADORACUBIERTA_GLOSARIO", "E400" . (Permisos::$rol_ADMINISTRADOR |
+												Permisos::$rol_PROMOTORPLUSPRODUCCION |
+												Permisos::$rol_PROMOTOR |
+												Permisos::$rol_VENTAS |
+    											Permisos::$rol_CXCVENTAS |
+		                                        Permisos::$rol_PRODUCCION));
+
+
 /*
 
  |--------------------------------------------------------------------------

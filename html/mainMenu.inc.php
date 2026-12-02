@@ -583,6 +583,22 @@
 				</li>
 			<?php endif;?>
 
+			<?php if ($_oLugar->lugarVisible(LUGAR_CALCULADORACUBIERTA)):?>
+				<li class="<?php echo $_oLugar->isPrimero(LUGAR_CALCULADORACUBIERTA) ? 'active' : ''; ?>">
+					<a href="#"><i class="fa fa-calculator"></i> <span class="nav-label">Cal. de Cubierta</span><span class="fa arrow"></span></a>
+					<ul class="nav nav-second-level collapse">
+						<?php if ($_oLugar->lugarVisible(LUGAR_CALCULADORACUBIERTA_V1)):?>
+							<li class="<?php echo $_oLugar->isSegundo(LUGAR_CALCULADORACUBIERTA_V1) ? 'active' : ''; ?>"><a href="<?php echo URL_BASE . 'calculadoracubierta1'; ?>">Versi&oacute;n 1</a></li>
+						<?php endif;?>
+						<?php /* Versión 2 (calculadoracubierta3) oculta del menú; el código se conserva */ ?>
+						<?php if ($_oLugar->lugarVisible(LUGAR_CALCULADORACUBIERTA_GLOSARIO)):?>
+							<li class="<?php echo $_oLugar->isSegundo(LUGAR_CALCULADORACUBIERTA_GLOSARIO) ? 'active' : ''; ?>"><a href="<?php echo URL_BASE . 'glosariocubiertas'; ?>">Glosario de cubiertas</a></li>
+						<?php endif;?>
+						<?php /* Versión intermedia (ex V2 / calculadoracubierta) oculta del menú */ ?>
+					</ul>
+				</li>
+			<?php endif;?>
+
 			<li class="<?php echo $_lugar == LUGAR_PERFIL ?"active":""?>"><a
 				href="<?php echo URL_BASE . "miperfil";?>"><i class="fa fa-user"></i><span class="nav-label">
 						Perfil</span></a></li>
