@@ -94,7 +94,7 @@ var app = new Vue({
         calcularIncentivo: function(){
             this.incentivoPorcentaje = 0;
             this.incentivoNeto = 0;
-            
+            this.incentivo=0;
 // console.log("com: " + this.totalPedidos);
             // for(var i=0 ; i < this.incentivos.length ; i++)
             // {
