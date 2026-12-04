@@ -610,6 +610,8 @@
 	function generarCorteComision($promotor, $pedidos, $deducciones, $totalAPagar, $totalDeducciones, $netoAPagar, $incentivo, $objetivoPorcentaje)
 	{
 		$r = new xajaxResponse();
+		$incentivo = 0;
+		$objetivoPorcentaje = 0;
 
 		$doCommit = true;
 		$errores = "";
@@ -745,24 +747,25 @@
              $doCommit = false;
 			}
 
-			//se mete el incentivo
-
-			$cxccomision = new ModeloCxccuentacomision();
-			
-			$cxccomision->setIdUsuario($promotor["promotor"]);
-			$cxccomision->setTipoINCENTIVO();
-			$cxccomision->setIdConceptoGasto(1);
-			$cxccomision->setDateAndUser("creacion");
-			$cxccomision->setMonto($incentivo);
-			$cxccomision->setObservacion(mb_convert_encoding("INCENTIVO DE COMISIÓN", 'UTF-8', 'ISO-8859-1'));
-			$cxccomision->setIdCorteComision($cc->getIdCorteComision());
-			
-			$cxccomision->Guardar();
-			
-			if ($cxccomision->getError())
+			if ($incentivo > 0)
 			{
-			    $errores .= "Ocurrió un error al intentar registrar el incentivo de la Comisión Anticipada que se ha generado.";
-	             $doCommit = false;
+				$cxccomision = new ModeloCxccuentacomision();
+				
+				$cxccomision->setIdUsuario($promotor["promotor"]);
+				$cxccomision->setTipoINCENTIVO();
+				$cxccomision->setIdConceptoGasto(1);
+				$cxccomision->setDateAndUser("creacion");
+				$cxccomision->setMonto($incentivo);
+				$cxccomision->setObservacion(mb_convert_encoding("INCENTIVO DE COMISIÓN", 'UTF-8', 'ISO-8859-1'));
+				$cxccomision->setIdCorteComision($cc->getIdCorteComision());
+				
+				$cxccomision->Guardar();
+				
+				if ($cxccomision->getError())
+				{
+				    $errores .= "Ocurrió un error al intentar registrar el incentivo de la Comisión Anticipada que se ha generado.";
+		             $doCommit = false;
+				}
 			}
 			
 			if ($netoAPagar < 0)

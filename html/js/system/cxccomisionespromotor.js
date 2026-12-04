@@ -22,18 +22,8 @@ var app = new Vue({
             anio: 0
 		}		,
 
-		errFechaInicio: '',
+        errFechaInicio: '',
         errFechaFin: '',
-        
-        incentivos: [],
-        incentivo: 0,
-        incentivoNeto: 0,
-        objetivoParaIncentivo: 0,
-        objetivoMes: '',
-        objetivoAnio: 0,
-        // objetivoPorcentaje: 0,
-        incentivoPorcentaje: 0,
-        incentivoTopado: false,
 
         promotores: [],
 
@@ -54,25 +44,8 @@ var app = new Vue({
     },
     mounted: function(){
         xajax_cargarPromotores();
-        xajax_cargarTablaIncentivos();
 
         this.anio = new Date().getFullYear();
-        
-//        alert("mounted");
-//       setTimeout(function(){ xajax_pruebautf();}, 2000);
-        
-//        this.filtro.promotor=13;
-    },
-    watch: {
-        tipoComision: function(val){
-            this.calcularIncentivo();
-        },
-        comisionTotalPorPagar: function(valor){
-            this.calcularIncentivo();
-        },
-       totalPedidos: function(valor){
-            this.calcularIncentivo();
-        } 
     },
     computed: {
         comisionTotalPorPagarPorPeriodo: function(){
@@ -81,123 +54,13 @@ var app = new Vue({
 
             return 0;
         },
-        objetivoPorcentaje: function (){
-            return this.objetivoParaIncentivo > 0 ?  this.totalPedidosDatoVenta * 100 / this.objetivoParaIncentivo : 100;
-        },
     	netoAPagar: function()
     	{
-    		return this.comisionTotalPorPagarPorPeriodo + this.incentivoNeto - this.totalDeducciones;
+    		return this.comisionTotalPorPagarPorPeriodo - this.totalDeducciones;
     	}
     },
     methods: {
 
-        calcularIncentivo: function(){
-            this.incentivoPorcentaje = 0;
-            this.incentivoNeto = 0;
-            this.incentivo=0;
-// console.log("com: " + this.totalPedidos);
-            // for(var i=0 ; i < this.incentivos.length ; i++)
-            // {
-            //     if (this.totalPedidos >= this.incentivos[i].inicio && this.totalPedidos <= this.incentivos[i].fin)
-            //     {
-            //         // console.log("porcentaje " + this.incentivos[i].inicio);
-            //         this.incentivoPorcentaje = this.incentivos[i].porcentaje;
-            //         // console.log("incentivo xalculado: "+ this.incentivoPorcentaje);
-            //         break;
-            //     }
-            // }
-
-            if(this.objetivoPorcentaje >= 80 && this.objetivoPorcentaje < 86){
-                this.incentivoPorcentaje = 5;
-            }else if(this.objetivoPorcentaje >= 86 && this.objetivoPorcentaje < 91){
-                this.incentivoPorcentaje = 10;
-            }else if(this.objetivoPorcentaje >= 91 && this.objetivoPorcentaje < 96){
-                this.incentivoPorcentaje = 15;
-            }else if(this.objetivoPorcentaje >= 96 && this.objetivoPorcentaje < 101){
-                this.incentivoPorcentaje = 20;
-            }else if(this.objetivoPorcentaje >= 101){
-                this.incentivoPorcentaje = 25;
-            }
-            	
-            if (this.existe4132())
-            {
-            	this.incentivo = (this.comisionTotalPorPagar - 9597.29)  * this.incentivoPorcentaje / 100;
-            }
-            else
-            {
-            	this.incentivo = this.comisionTotalPorPagar * this.incentivoPorcentaje / 100;            	
-            }
-
-            if(app.filtro.promotor ==15){
-            this.incentivoNeto =0;
-            this.objetivoParaIncentivo = 0;
-            this.incentivo=0;
-            }else{
-            this.incentivoNeto = this.incentivo;
-            }    
-            // console.log("verificar Objetivo Porcentaje");
-            // if (this.objetivoPorcentaje > 0)
-            // {
-            //     // console.log("Objetivo Porcentaje > 0");
-            //     if (this.objetivoPorcentaje < 100)
-            //     {
-            //         // console.log("Objetivo Porcentaje < 100");
-            //         this.incentivoNeto = this.incentivo * this.objetivoPorcentaje / 100;
-            //     }                
-            // }
-
-            if (this.tipoComision == "MENSUAL")
-            {
-                console.log("cálculo Mensual");
-                if (this.incentivoNeto > 10000)
-                    this.incentivoNeto = 10000;
-                    if (this.incentivo > 10000){
-                    this.incentivo = 10000;
-                    this.incentivoTopado = true;
-                    }else{
-                        this.incentivoTopado = false;
-                    }        
-            }   
-
-            
-            if (this.tipoComision == "TRIMESTRAL")
-            {   
-                console.log("cálculo Trimestral");
-                this.incentivoNeto = this.totalPedidos * 0.0003;
-            }
-            else if (this.tipoComision == "ANUAL")
-            {
-                console.log("cálculo Anual");
-                this.incentivoNeto = this.totalPedidos * 0.0007;
-            }
-            
-            if (this.tipoComision != "MENSUAL")
-            {                
-                this.comisionTotalComisiones = 0;
-                if (this.objetivoPorcentaje < 90)
-                {
-                   this.incentivoNeto = 0; 
-                }
-                
-            }
-        },
-    	existe4132: function()
-    	{
-    		var resultado = false;
-    		
-    		for (i = 0 ; i < app.pedidos.length ; i++)
-//				for (i = 0 ; i < 10 ; i++)
-				{
-					if (app.pedidos[i].idPedido == 4132)
-					{
-						resultado = true;
-						return resultado;
-					}
-//					console.log(app.pedidos[i].idPedido);
-				}
-    		
-    		return resultado;
-    	},
         obtenerReporte: function(){
 
             // tipoComision: 'NOSEL',
@@ -273,35 +136,17 @@ var app = new Vue({
                 tipo = "A";            
             }
 
-            // console.log(URL_BASE + 'api/cxccomisionespromotor.api.php?method=getObjetivo&tipo='+tipo+'&mes='+mes+'&anio='+this.anio+'&idPromotor='+this.filtro.promotor);
-            var vm = this;
-            axios.get(URL_BASE + 'api/cxccomisionespromotor.api.php?method=getObjetivo&tipo='+tipo+'&mes='+mes+'&anio='+this.anio+'&idPromotor='+this.filtro.promotor, getAxiosHeaders())
-            .then(function (response) {
-                console.log(response.data);
-                if (!response.data.error){
-                    // console.log("Objetivo " + response.data.objetivo);
-                    app.objetivoParaIncentivo = response.data.objetivo; 
-                    if (tipo == "A"){
-                        app.strTipoObjetivo = app.tipoComision + " - " + app.anio;
-                    }
-                    else{
-                        app.strTipoObjetivo = app.tipoComision + " - " + strMes + " - " + app.anio;
-                    }
+            if (tipo == "A"){
+                this.strTipoObjetivo = this.tipoComision + " - " + this.anio;
+            }
+            else{
+                this.strTipoObjetivo = this.tipoComision + " - " + strMes + " - " + this.anio;
+            }
 
-                    app.filtro.tipoComision = tipo;
-                    app.filtro.mes = mes;
-                    app.filtro.anio = app.anio;					
-                    xajax_obtenerReporte(app.filtro);
-                }
-                else{
-                    saError("No se ha encontrado el Objetivo para el vendedor con los parametros seleccionados.");
-                }
-                
-                
-            })
-            .catch(function (error) {
-                console.log(error);
-            });
+            this.filtro.tipoComision = tipo;
+            this.filtro.mes = mes;
+            this.filtro.anio = this.anio;
+            xajax_obtenerReporte(this.filtro);
 
             
 
@@ -321,7 +166,6 @@ var app = new Vue({
             this.comisionTotalPagadas = 0;
             this.comisionTotalPorPagar = 0;
             this.comisionTotalPendiente = 0;
-            this.incentivoNeto = 0;
 
             var index = $('#container').data('highchartsChart');
             chart = Highcharts.charts[index];
@@ -405,8 +249,8 @@ var app = new Vue({
     				                               app.comisionTotalPorPagarPorPeriodo, 
     				                               app.totalDeducciones, 
                                                    app.netoAPagar,
-                                                   app.incentivoNeto,
-                                                   app.objetivoPorcentaje,
+                                                   0,
+                                                   0,
                                                    app.filtro.tipoComision
     				                               );
 //    				xajax_generarCorteComisionV2(app.filtro);

@@ -18,10 +18,6 @@ $_addScript = "
 
 ?>
 
-<!-- <pre>{{ incentivos }} </pre> -->
-
-
-
 
 
 <div v-show="seleccionandoPromotor">
@@ -194,36 +190,22 @@ $_addScript = "
 						<div class="ibox float-e-margins" style="background: #f9f2f4f8">
 							<div class="row text-left">
 
-								<div class="col-xs-3 text-navy">
+								<div class="col-xs-4 text-navy">
 									<div class=" m-l-md">
 									<span class="h4 font-bold m-t block">$ {{ formatNumber(netoAPagar) }}</span>
 									<small class="text-muted m-b block">Neto a Pagar</small>
 									</div>
 								</div>
 								
-			<!-- 					<div class="col-xs-2 text-warning"> -->
-			<!-- 						<span class="h4 font-bold m-t block">$ {{ formatNumber(comisionTotalPagadas) }}</span> -->
-			<!-- 						<small class="text-muted m-b block">Comisi&oacute;n Pagada</small> -->
-			<!-- 					</div> -->
-								
-								<div class="col-xs-3 text-success">
+								<div class="col-xs-4 text-success">
 									<span class="h4 font-bold m-t block">$ {{ formatNumber(comisionTotalPorPagarPorPeriodo) }}</span>
 									<small class="text-muted m-b block">Comisi&oacute;n</small>
 								</div>
 
-								<div class="col-xs-3 text-success">
-									<span class="h4 font-bold m-t block">$ {{ formatNumber(incentivoNeto) }}</span>
-									<small class="text-muted m-b block">Incentivo </small>
-								</div>
-
-
-								<div class="col-xs-3 text-danger">
+								<div class="col-xs-4 text-danger">
 									<span class="h4 font-bold m-t block">$ {{ formatNumber(totalDeducciones) }}</span>
 									<small class="text-muted m-b block">Deducciones</small>
 								</div>
-
-
-
 
 							</div>	
 						</div>
@@ -341,81 +323,27 @@ $_addScript = "
 
 					</div>
 					<div class="row">
-					    <div class="col-lg-6">
-							<div class="panel panel-primary">
-	                            <div class="panel-heading">
-    								OBJETIVO ALCANZADO
-                                </div>
-                                <div class="panel-body">
-								<div class="table-responsive">
-										<table class="table">
-											<tbody>
-												<tr>
-													<td>TIPO :</td>
-													<td><h3 class="font-bold text-success">{{ strTipoObjetivo}}</h3></td>
-												</tr>
-												<tr>
-													<td>OBJETIVO VENTA :</td>
-													<td><h3 class="font-bold  text-success">$ {{ formatNumber(objetivoParaIncentivo) }}</h3></td>
-												</tr>
-												<tr>
-													<td>VENTAS LOGRADAS AUTORIZADAS :</td>
-													<td><h3 class="font-bold text-success">$ {{ formatNumber(totalPedidosDatoVenta) }}</h3></td>
-												</tr>
-
-												<tr>
-													<td>OBJETIVO A ALCANZAR :</td>
-													<td><h3 v-show="this.tipoComision == 'MENSUAL'" class="font-bold text-success">$ {{ formatNumber(incentivo) }}</h3> <h6 v-if="incentivoTopado"  class="text-navy"> OBJETIVO TOPADO</h6></td>
-												</tr>
-
-												<tr>
-													<td>% VENTA LOGRADO :</td>
-													<td><h3 class="font-bold text-success">{{ formatNumber(objetivoPorcentaje) }}%</h3></td>
-												</tr>
-												
-											
-
-												
-												
-											</tbody>
-										</table>
-									</div>
-								</div>
-							</div>
-						</div>
 						<div class="col-lg-6">
 							<div class="panel panel-primary">
 	                            <div class="panel-heading">
-    								COMISI&Oacute;N E INCENTIVO
+    								RESUMEN
                                 </div>
                                 <div class="panel-body">
 									<div class="table-responsive">
 										<table class="table">
 											<tbody>
-												
 												<tr>
 													<td>PEDIDOS SALDADOS :</td>
 													<td><h4 class="font-bold  text-success">$ {{ formatNumber(totalPedidos) }}</h4></td>
 												</tr>
-
 												<tr>
 													<td><strong>COMISI&Oacute;N GENERADA :</strong></td>
 													<td><h3 class="font-bold ">$ {{ formatNumber(comisionTotalPorPagarPorPeriodo) }}</h3></td>
 												</tr>
-												<!-- <tr>
-													<td><strong>INCENTIVO ALCANZADO :</strong></td>
-													<td><h2 class="font-bold">$ {{ formatNumber(incentivo) }}</h2></td>
-												</tr> -->
-												<tr>
-													<td><strong>INCENTIVO ALCANZADO :</strong></td>
-													<td><h3 class="font-bold ">$ {{ formatNumber(incentivoNeto) }}</h3></td>
-												</tr>
-
 												<tr>
 													<td><h2><strong>INGRESO TOTAL :</strong></h2></td>
-													<td><h2 class="font-bold ">$ {{ formatNumber(incentivoNeto + comisionTotalPorPagarPorPeriodo)}}</h2></td>
+													<td><h2 class="font-bold ">$ {{ formatNumber(comisionTotalPorPagarPorPeriodo)}}</h2></td>
 												</tr>
-												
 											</tbody>
 										</table>
 									</div>
